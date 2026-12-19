@@ -1,5 +1,72 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Turno Editorial | AliceLabs</title><link rel="stylesheet" href="style.css"><header><a href="#inicio" class="brand"><b>AL</b> <span>AliceLabs<small>ESTUDIO DIGITAL</small></span></a><nav aria-label="Secciones"><a href="#calendario">Calendario</a><a href="#produccion">Producción</a><a href="#reporte">Reporte</a></nav><span class="pill">DEMO · SIN DATOS REALES</span></header><main id="inicio"><section class="hero"><div><p class="label">OPERACIÓN DE SOCIAL MEDIA</p><h1>Turno<br><em>Editorial.</em></h1><p>De la idea al reporte. Un flujo completo de contenido para un taller ficticio de café: planifica, revisa guiones y prepara la programación por canal.</p><a class="cta" href="#calendario">Explorar el calendario</a></div><figure><svg viewBox="0 0 520 480" role="img" aria-label="Ilustración original de una taza de café y un medidor de receta"><defs><pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0V29" fill="none" stroke="#28413e"/></pattern><radialGradient id="glow"><stop offset="0" stop-color="#567971"/><stop offset="1" stop-color="#183531"/></radialGradient></defs><rect width="520" height="480" rx="28" fill="#142d29"/><rect x="16" y="16" width="488" height="448" rx="20" fill="url(#grid)"/><circle cx="267" cy="220" r="151" fill="url(#glow)" stroke="#95ab80"/><circle cx="267" cy="220" r="131" fill="none" stroke="#b1bd93" stroke-dasharray="2 10"/><ellipse cx="271" cy="287" rx="124" ry="26" fill="#0d1f1c" opacity=".75"/><path d="M343 193c69-7 61 67-11 60" stroke="#ebd8b6" stroke-width="15" fill="none"/><path d="M175 173h173l-14 81c-7 46-129 54-143 0z" fill="#e9d9b7"/><path d="M182 185h150l-9 68c-6 29-87 42-117 13z" fill="#c4ab7f"/><ellipse cx="262" cy="173" rx="85" ry="28" fill="#fbebc6"/><ellipse cx="262" cy="173" rx="72" ry="21" fill="#412b20"/><path d="M242 182q-22-13 9-20 21-4 31 7 13 10-13 16" fill="none" stroke="#d5935c" stroke-width="3"/><path d="M249 135Q219 117 250 94M278 141q33-23 0-47" stroke="#e5e1bc" stroke-width="3" fill="none" opacity=".6"/><path d="M64 374H455M64 367v14m99-14v14m99-14v14m99-14v14m94-14v14" stroke="#93a687"/><text x="64" y="418" fill="#ebdaba" font-family="monospace" font-size="15">15 G / 250 ML</text><text x="354" y="418" fill="#cbe788" font-family="monospace" font-size="15">RECETA 01</text></svg><figcaption>Marca de demostración · Pulsar Café</figcaption></figure></section><div class="ribbon"><span>01 · PLAN EDITORIAL</span><span>02 · GUIONES Y APROBACIÓN</span><span>03 · MEDICIÓN Y DECISIONES</span></div>
-<section id="calendario"><p class="label">01 / PLAN SEMANAL</p><h2>Una semana, cinco piezas.</h2><p class="intro">Objetivo: convertir preguntas sobre café en consultas sobre el taller. Revisa el contenido por canal, abre cada pieza y marca su aprobación en este navegador.</p><div id="filters" class="filters" aria-label="Filtrar por canal"><button data-filter="Todos" aria-pressed="true">Todos</button><button data-filter="Instagram" aria-pressed="false">Instagram</button><button data-filter="TikTok" aria-pressed="false">TikTok</button><button data-filter="LinkedIn" aria-pressed="false">LinkedIn</button></div><div id="cards" class="cards" aria-live="polite"></div><div class="actions"><button id="csv">Descargar calendario CSV</button><p id="ann" role="status"></p></div></section>
-<section id="produccion" class="feature"><div><p class="label">02 / PRODUCCIÓN</p><h2>Un reel de 22 segundos.</h2><p class="intro">Una sola idea por pieza. El mismo café, dos moliendas y un cambio que se ve en cámara.</p><div id="shots" class="shots"></div></div><div class="workflow"><p class="label">FLUJO POR ESCRITO</p><h3>Del borrador a programación.</h3><ol><li><strong>Redacción.</strong> Propuesta de texto y referencia visual.</li><li><strong>Revisión.</strong> La marca valida texto, arte y llamada a la acción.</li><li><strong>Programación.</strong> Exportar el plan e introducir las piezas aprobadas en Metricool. Esta demo no conecta cuentas ni publica.</li><li><strong>Moderación.</strong> Responder preguntas frecuentes; derivar quejas y asuntos privados.</li></ol><a href="muestra-redes.pdf" download>Descargar dossier PDF</a></div></section>
-<section id="reporte"><p class="label">03 / REPORTE INTERACTIVO</p><h2>Mide y decide.</h2><p class="intro">Introduce cifras para probar el reporte. Si no hay datos de alcance, las tasas quedan vacías. Los valores iniciales están en cero y no representan resultados de un cliente.</p><form id="metrics"><label>Alcance<input type="number" name="reach" min="0" max="1000000000" value="0"></label><label>Guardados<input type="number" name="saves" min="0" max="1000000000" value="0"></label><label>Consultas por DM<input type="number" name="dms" min="0" max="1000000000" value="0"></label><button>Calcular</button></form><div class="stats" aria-live="polite"><div><span>Tasa de guardado</span><strong id="sr">—</strong></div><div><span>Consultas / alcance</span><strong id="dr">—</strong></div><div><span>Siguiente ajuste</span><strong id="decision">Introduce el alcance.</strong></div></div><p class="caption">Prueba la decisión con datos de ejemplo o cifras propias. El sitio no transmite los valores.</p></section>
-</main><footer><span><strong>AliceLabs LLC</strong> · Portafolio de capacidades</span><span>Demo independiente. Pulsar Café es una marca ficticia.</span><a href="#inicio">Volver arriba</a></footer><dialog id="detail"><div id="detailBody"></div><form method="dialog"><button>Cerrar</button></form></dialog><script src="app.js"></script></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#191713">
+<title>Turno Editorial · AliceLabs</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1b754'/%3E%3Cpath d='M8 10h16M16 10v13' stroke='%23191713' stroke-width='4'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#calendario" class="skip">Saltar al calendario</a>
+<header class="top"><div class="shell bar">
+<a href="#inicio" class="brand"><span class="mark" aria-hidden="true">T<span>✳</span></span><span>Turno<span class="brand-sub">EDITORIAL</span></span></a>
+<nav aria-label="Secciones"><a href="#calendario">Calendario</a><a href="#produccion">Producción</a><a href="#reporte">Reporte</a></nav>
+<a href="https://alicelabs.site/" class="studio" aria-label="AliceLabs, sitio oficial">AL<span> AliceLabs</span></a>
+</div></header>
+<main id="inicio" class="shell">
+<section class="hero" aria-labelledby="titulo">
+<div class="hero-copy"><p class="eyebrow"><i></i> ESPACIO DE TRABAJO <span>/</span> DEMO</p>
+<h1 id="titulo">Turno<br><em>Editorial.</em></h1>
+<p>El plan de contenidos de <strong>Pulsar Café</strong>, desde el primer borrador hasta el reporte. Explora las piezas, apruébalas y descarga el calendario.</p>
+<div class="hero-actions"><a class="primary" href="#calendario">Abrir calendario <span aria-hidden="true">↘</span></a><a class="quiet" href="muestra-redes.pdf" download>Descargar dossier <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="poster">
+<div class="poster-top"><span>CAMPAÑA / 01</span><span>ESTUDIO FICTICIO</span></div>
+<div class="poster-name" aria-hidden="true">PULSAR<span>CAFÉ · LAB</span></div>
+<svg class="cup" viewBox="0 0 460 380" role="img" aria-label="Póster de Pulsar Café: taza de café vista desde arriba, sobre un gráfico orbital">
+<defs>
+<radialGradient id="saucer" cx="34%" cy="27%"><stop stop-color="#fff2c3"/><stop offset=".76" stop-color="#e0a75b"/><stop offset="1" stop-color="#98451f"/></radialGradient>
+<radialGradient id="liquid" cx="42%" cy="38%"><stop stop-color="#7e3a1b"/><stop offset=".75" stop-color="#341a12"/><stop offset="1" stop-color="#180e0b"/></radialGradient>
+<linearGradient id="ceramic" x2="1" y2="1"><stop stop-color="#ffefc7"/><stop offset=".55" stop-color="#deb078"/><stop offset="1" stop-color="#a24924"/></linearGradient>
+</defs>
+<g fill="none" stroke="#f4c180" opacity=".6"><circle cx="230" cy="184" r="160" stroke-dasharray="2 8"/><ellipse cx="230" cy="184" rx="213" ry="107" transform="rotate(-23 230 184)"/><path d="M230 18v332M30 184h400" opacity=".38"/></g>
+<g fill="#ffda96"><circle cx="80" cy="85" r="4"/><circle cx="400" cy="109" r="4"/><path d="M362 289h36m-18-18v36m-12-30 24 24m0-24-24 24" stroke="#ffda96" stroke-width="2" fill="none"/></g>
+<ellipse cx="246" cy="213" rx="130" ry="125" fill="#421b16" opacity=".45"/>
+<circle cx="224" cy="189" r="122" fill="url(#saucer)" stroke="#f7d79c" stroke-width="2"/>
+<circle cx="224" cy="189" r="105" fill="none" stroke="#ac662f" stroke-width="2" opacity=".65"/>
+<path d="M278 130c67-48 101 4 39 44" fill="none" stroke="#592618" stroke-width="25" opacity=".58" transform="translate(3 7)"/>
+<path d="M278 130c67-48 101 4 39 44" fill="none" stroke="url(#ceramic)" stroke-width="23"/>
+<circle cx="224" cy="189" r="84" fill="url(#ceramic)" stroke="#ffeaaf" stroke-width="2"/>
+<circle cx="224" cy="189" r="71" fill="url(#liquid)" stroke="#b8733a" stroke-width="5"/>
+<g stroke="#f1be7a" fill="none" stroke-width="3.5" opacity=".95"><path d="M222 229c-41-31-46-50-24-60 13-6 23 4 25 11 9-22 34-20 38-5 5 17-14 36-39 54Z"/><path d="M222 226c-28-28-32-47-18-52m20 49c24-25 29-43 15-49m-17 49-2-34"/></g>
+<circle cx="178" cy="162" r="3" fill="#e89746"/><circle cx="269" cy="209" r="2" fill="#e89746"/><circle cx="191" cy="223" r="2" fill="#e89746"/>
+</svg>
+<figcaption><span>UNA VARIABLE A LA VEZ</span><span>15 G / 250 ML</span></figcaption>
+</figure>
+</section>
+<section class="summary" aria-label="Estado de la campaña">
+<div><span>01 / PIEZAS DEL PLAN</span><strong>05</strong><small>Una semana editorial</small></div>
+<div><span>02 / EN REVISIÓN</span><strong id="reviewCount">05</strong><small>Listas para abrir y revisar</small></div>
+<div><span>03 / APROBADAS</span><strong id="approvedCount">00</strong><small id="progressLabel">0 de 5 piezas</small><progress id="approvalProgress" aria-label="Piezas aprobadas" max="5" value="0"></progress></div>
+<div><span>04 / CANALES</span><strong>03</strong><small>Instagram · TikTok · LinkedIn</small></div>
+</section>
+<section id="calendario" class="section">
+<div class="section-header"><div><p class="eyebrow"><i></i> 01 / PLAN DE PUBLICACIÓN</p><h2>Calendario<span>.</span></h2><p>Una semana para convertir preguntas sobre café en consultas sobre el taller.</p></div><button id="csv" class="outline">Exportar CSV <span aria-hidden="true">↓</span></button></div>
+<div class="board">
+<div class="board-top"><div><b>Semana editorial</b><small id="resultCount">5 piezas</small></div><div id="filters" class="filters" role="group" aria-label="Filtrar por canal"><button data-filter="Todos" aria-pressed="true">Todos</button><button data-filter="Instagram" aria-pressed="false">Instagram</button><button data-filter="TikTok" aria-pressed="false">TikTok</button><button data-filter="LinkedIn" aria-pressed="false">LinkedIn</button></div></div>
+<div id="cards" class="cards"></div></div><p id="ann" class="announcement" role="status"></p>
+</section>
+<section id="produccion" class="section">
+<div class="section-header"><div><p class="eyebrow"><i></i> 02 / MESA DE PRODUCCIÓN</p><h2>Dentro del reel<span>.</span></h2><p>El mismo café, dos moliendas y 22 segundos para que se entienda la diferencia.</p></div><span class="tag">INSTAGRAM / 9:16 / 22 S</span></div>
+<div class="production-grid"><div class="storyboard"><div class="board-title"><span>GUION TÉCNICO</span><span>04 PLANOS</span></div><div id="shots" class="shots"></div></div>
+<aside class="workflow"><p class="eyebrow"><i></i> FLUJO POR ESCRITO</p><h3>Del borrador a programación.</h3><ol><li><strong>Redactar</strong><span>Texto, referencia visual y objetivo.</span></li><li><strong>Revisar</strong><span>Validar arte y llamada a la acción.</span></li><li><strong>Programar</strong><span>Exportar el calendario aprobado para el programador.</span></li><li><strong>Moderar</strong><span>Responder preguntas y derivar asuntos privados.</span></li></ol><a class="quiet" href="muestra-redes.pdf" download>Descargar dossier PDF <span aria-hidden="true">↓</span></a></aside></div>
+</section>
+<section id="reporte" class="section">
+<div class="section-header"><div><p class="eyebrow"><i></i> 03 / MEDICIÓN</p><h2>Mide y decide<span>.</span></h2><p>Introduce tus propias cifras o carga un ejemplo ficticio. Nada sale de este navegador.</p></div><button id="example" class="outline" type="button">Cargar ejemplo</button></div>
+<div class="report-grid">
+<form id="metrics" class="metrics"><h3>Datos del periodo</h3><p id="exampleLabel">Sin cifras cargadas.</p><label>Alcance<input type="number" name="reach" min="0" max="1000000000" value="0" required></label><label>Guardados<input type="number" name="saves" min="0" max="1000000000" value="0" required></label><label>Consultas por DM<input type="number" name="dms" min="0" max="1000000000" value="0" required></label><button class="primary">Calcular tasas <span aria-hidden="true">↗</span></button></form>
+<div class="report-results" aria-live="polite"><div class="report-metrics"><div><span>TASA DE GUARDADO</span><strong id="sr">—</strong><small>Guardados / alcance</small></div><div><span>TASA DE CONSULTA</span><strong id="dr">—</strong><small>Consultas / alcance</small></div></div><div class="decision"><span>SIGUIENTE AJUSTE</span><strong id="decision">Introduce el alcance.</strong></div></div>
+</div></section>
+</main>
+<footer class="shell footer"><a href="https://alicelabs.site/"><strong>AliceLabs LLC</strong></a><span>Pulsar Café es una marca ficticia. La demo no conecta cuentas ni publica contenido.</span><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div><form method="dialog"><button class="outline">Cerrar</button></form></dialog>
+<script src="app.js"></script>
+</body></html>
