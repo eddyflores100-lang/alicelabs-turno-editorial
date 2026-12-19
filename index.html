@@ -8,7 +8,7 @@
 <a href="#calendario" class="skip">Saltar al calendario</a>
 <header class="top"><div class="shell bar">
 <a href="#inicio" class="brand"><span class="mark" aria-hidden="true">T<span>✳</span></span><span>Turno<span class="brand-sub">EDITORIAL</span></span></a>
-<nav aria-label="Secciones"><a href="#calendario">Calendario</a><a href="#produccion">Producción</a><a href="#reporte">Reporte</a></nav>
+<nav aria-label="Secciones"><a href="#calendario">Calendario</a><a href="#produccion">Producción</a><a href="#reporte">Reporte</a><a href="#asistente">Agente</a></nav>
 <a href="https://alicelabs.site/" class="studio" aria-label="AliceLabs, sitio oficial">AL<span> AliceLabs</span></a>
 </div></header>
 <main id="inicio" class="shell">
@@ -64,6 +64,19 @@
 <div class="report-grid">
 <form id="metrics" class="metrics"><h3>Datos del periodo</h3><p id="exampleLabel">Sin cifras cargadas.</p><label>Alcance<input type="number" name="reach" min="0" max="1000000000" value="0" required></label><label>Guardados<input type="number" name="saves" min="0" max="1000000000" value="0" required></label><label>Consultas por DM<input type="number" name="dms" min="0" max="1000000000" value="0" required></label><button class="primary">Calcular tasas <span aria-hidden="true">↗</span></button></form>
 <div class="report-results" aria-live="polite"><div class="report-metrics"><div><span>TASA DE GUARDADO</span><strong id="sr">—</strong><small>Guardados / alcance</small></div><div><span>TASA DE CONSULTA</span><strong id="dr">—</strong><small>Consultas / alcance</small></div></div><div class="decision"><span>SIGUIENTE AJUSTE</span><strong id="decision">Introduce el alcance.</strong></div></div>
+</div></section>
+<section id="asistente" class="section">
+<div class="section-header"><div><p class="eyebrow"><i></i> 04 / ASISTENCIA EDITORIAL</p><h2>El segundo ojo<span>.</span></h2><p>Revisa el gancho, la llamada a la acción y el próximo paso antes de aprobar.</p></div><span class="tag">CLOUDFLARE WORKERS</span></div>
+<div class="agent-grid">
+<form id="agentForm" class="agent-form" aria-describedby="agentNotice">
+<label for="agentPiece">Pieza de muestra</label><select id="agentPiece"></select>
+<div class="agent-choice"><div><label for="agentChannel">Canal</label><select id="agentChannel"><option>Instagram</option><option>TikTok</option><option>LinkedIn</option></select></div><div><label for="agentGoal">Objetivo</label><select id="agentGoal"><option value="guardados">Guardados</option><option value="consultas">Consultas</option><option value="conversacion">Conversación</option></select></div></div>
+<label for="agentTitle">Título</label><input id="agentTitle" required minlength="2" maxlength="96">
+<label for="agentDraft">Borrador editable</label><textarea id="agentDraft" rows="4" required minlength="10" maxlength="900"></textarea>
+<p id="agentNotice">Solo al revisar se envía este borrador al Worker. No incluyas datos privados. Revisión basada en reglas; no publica ni guarda el borrador en el servidor.</p>
+<button id="agentSubmit" class="primary" type="submit">Revisar borrador <span aria-hidden="true">→</span></button>
+</form>
+<div class="agent-output" tabindex="-1"><div class="agent-banner"><span class="agent-icon" aria-hidden="true">✳</span><div><h3>Revisión editorial</h3><p id="agentStatus" role="status">Carga una pieza o edita el borrador y pulsa «Revisar».</p></div></div><div id="agentResult"></div></div>
 </div></section>
 </main>
 <footer class="shell footer"><a href="https://alicelabs.site/"><strong>AliceLabs LLC</strong></a><span>Pulsar Café es una marca ficticia. La demo no conecta cuentas ni publica contenido.</span><a href="#inicio">Volver arriba ↑</a></footer>

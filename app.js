@@ -54,7 +54,13 @@ function openDetail(i){
     id('detail').close();
     focusOpener();
   };
-  body.replaceChildren(el('p',days[i]+' / '+p[1]+' / '+p[2],'eyebrow'),title,el('p',p[4]),el('strong','Texto propuesto'),el('p',p[5]),b);
+  const review=el('button','Revisar con el agente','outline'); review.type='button';
+  review.onclick=()=>{
+    fillAgent(i); openerIndex=null; id('detail').close();
+    location.hash='asistente'; id('agentDraft').focus();
+  };
+  const actions=el('div','','detail-actions'); actions.append(b,review);
+  body.replaceChildren(el('p',days[i]+' / '+p[1]+' / '+p[2],'eyebrow'),title,el('p',p[4]),el('strong','Texto propuesto'),el('p',p[5]),actions);
   id('detail').showModal();
 }
 function focusOpener(){ if(openerIndex!==null) id('cards').querySelector('[data-index="'+openerIndex+'"]')?.focus(); }
@@ -93,3 +99,32 @@ id('example').onclick=()=>{
   example=true; form.elements.reach.value=1200; form.elements.saves.value=84; form.elements.dms.value=18; report();
 };
 draw();
+
+const workerURL='https://turno-editorial-agent.eddyflores100.workers.dev/review';
+const agentForm=id('agentForm'), piece=id('agentPiece');
+posts.forEach((p,i)=>{const o=el('option',p[3]);o.value=String(i);piece.append(o);});
+function fillAgent(index){
+  const p=posts[index]; if(!p)return;
+  piece.value=String(index);id('agentTitle').value=p[3];id('agentDraft').value=p[5];id('agentChannel').value=p[1];
+}
+piece.addEventListener('change',()=>fillAgent(Number(piece.value)));
+fillAgent(0);
+agentForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const submit=id('agentSubmit'), result=id('agentResult'), live=id('agentStatus');
+  result.replaceChildren(); submit.disabled=true; live.textContent='Cloudflare Workers está revisando el borrador…';
+  try{
+    const r=await fetch(workerURL,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify({channel:id('agentChannel').value,goal:id('agentGoal').value,title:id('agentTitle').value,text:id('agentDraft').value})});
+    const j=await r.json();
+    if(!r.ok){live.textContent=j.error||'No se pudo completar la revisión.';return;}
+    if(!Array.isArray(j.findings)||typeof j.draft!=='string'||typeof j.next!=='string')throw Error('respuesta');
+    const notes=el('ul','','agent-notes');
+    j.findings.forEach(f=>{const n=el('li');n.append(el('b',f.label),el('span',f.text));notes.append(n);});
+    const copy=el('button','Copiar texto','outline'); copy.type='button';
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(j.draft);live.textContent='Texto copiado.';}catch{live.textContent='Selecciona y copia el texto de la propuesta.';}};
+    const draft=el('div','','agent-copy');draft.append(el('strong','Texto sugerido'),el('div',j.draft),copy);
+    result.append(notes,draft,el('p','Siguiente paso: '+j.next,'agent-next'));
+    live.textContent='Revisión lista. Revisa la propuesta antes de usarla.';
+  }catch{live.textContent='No se pudo conectar con el agente. Tu borrador sigue aquí.';}
+  finally{submit.disabled=false;}
+});
